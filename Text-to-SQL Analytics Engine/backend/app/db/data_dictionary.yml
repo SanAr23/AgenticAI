@@ -1,0 +1,68 @@
+synonyms:
+  buyer:
+    column: id
+    table: customers
+  revenue:
+    ambiguous:
+    - payments.amount
+    column: total_amount
+    table: orders
+  sales:
+    column: quantity
+    formula: quantity * unit_price - discount
+    table: order_items
+  sku:
+    column: id
+    table: products
+tables:
+  customers:
+    columns:
+      created_at: Creation time
+      email: Email
+      first_name: First name
+      id: Identifier
+      last_name: Last name
+    description: Customer master data
+  order_items:
+    columns:
+      discount: Discount amount
+      id: Identifier
+      order_id: Order id
+      product_id: Product id
+      quantity: Quantity ordered
+      unit_price: Price per unit
+    description: Items within an order
+  orders:
+    columns:
+      customer_id: Customer id
+      id: Identifier
+      order_date: Order date
+      status: Status
+      total_amount: Total amount for the order
+    description: Customer orders
+  payments:
+    columns:
+      amount: Amount paid
+      id: Identifier
+      method: Payment method
+      order_id: Order id
+      payment_date: Payment date
+      status: Payment status
+    description: Payments made towards orders
+  products:
+    columns:
+      category: Category
+      created_at: Creation time
+      id: Identifier
+      name: Name
+      unit_price: Unit price
+    description: Product catalog
+  shipments:
+    columns:
+      carrier: Carrier
+      id: Identifier
+      order_id: Order id
+      shipped_date: Shipped date
+      status: Shipment status
+      tracking_number: Tracking number
+    description: Shipments for orders

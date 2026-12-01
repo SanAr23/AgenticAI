@@ -1,0 +1,25 @@
+{"question": "Show all customers", "sql": "SELECT * FROM customers LIMIT 1000"}
+{"question": "List all products", "sql": "SELECT * FROM products LIMIT 1000"}
+{"question": "Get all orders", "sql": "SELECT * FROM orders LIMIT 1000"}
+{"question": "Find all payments", "sql": "SELECT * FROM payments LIMIT 1000"}
+{"question": "Show all shipments", "sql": "SELECT * FROM shipments LIMIT 1000"}
+{"question": "How many customers are there?", "sql": "SELECT COUNT(*) FROM customers LIMIT 1000"}
+{"question": "What is the total revenue?", "sql": "SELECT SUM(total_amount) FROM orders LIMIT 1000"}
+{"question": "What is the average order value?", "sql": "SELECT AVG(total_amount) FROM orders LIMIT 1000"}
+{"question": "Count the total number of products", "sql": "SELECT COUNT(*) FROM products LIMIT 1000"}
+{"question": "What is the maximum payment amount?", "sql": "SELECT MAX(amount) FROM payments LIMIT 1000"}
+{"question": "List pending orders", "sql": "SELECT * FROM orders WHERE status = 'pending' LIMIT 1000"}
+{"question": "Show cancelled orders", "sql": "SELECT * FROM orders WHERE status = 'cancelled' LIMIT 1000"}
+{"question": "Find products over 100", "sql": "SELECT * FROM products WHERE unit_price > 100 LIMIT 1000"}
+{"question": "Get payments that failed", "sql": "SELECT * FROM payments WHERE status = 'failed' LIMIT 1000"}
+{"question": "Show shipments by UPS", "sql": "SELECT * FROM shipments WHERE carrier = 'UPS' LIMIT 1000"}
+{"question": "Show orders with customer details", "sql": "SELECT o.*, c.first_name, c.last_name FROM orders AS o JOIN customers AS c ON o.customer_id = c.id LIMIT 1000"}
+{"question": "List order items for order 123", "sql": "SELECT oi.*, p.name FROM order_items AS oi JOIN products AS p ON oi.product_id = p.id WHERE oi.order_id = 123 LIMIT 1000"}
+{"question": "Find the payment method for order 456", "sql": "SELECT p.method FROM payments AS p JOIN orders AS o ON p.order_id = o.id WHERE o.id = 456 LIMIT 1000"}
+{"question": "Show shipment tracking for customer 789", "sql": "SELECT s.tracking_number FROM shipments AS s JOIN orders AS o ON s.order_id = o.id WHERE o.customer_id = 789 LIMIT 1000"}
+{"question": "Get products bought by customer 10", "sql": "SELECT p.name FROM products AS p JOIN order_items AS oi ON p.id = oi.product_id JOIN orders AS o ON oi.order_id = o.id WHERE o.customer_id = 10 LIMIT 1000"}
+{"question": "Top 5 customers by spend", "sql": "SELECT c.id, c.first_name, c.last_name, SUM(o.total_amount) AS total_spend FROM customers AS c JOIN orders AS o ON c.id = o.customer_id GROUP BY c.id ORDER BY total_spend DESC LIMIT 5"}
+{"question": "Top 5 products by quantity sold", "sql": "SELECT p.id, p.name, SUM(oi.quantity) AS qty FROM order_items AS oi JOIN products AS p ON p.id = oi.product_id GROUP BY p.id, p.name ORDER BY qty DESC LIMIT 5"}
+{"question": "Revenue by product category", "sql": "SELECT p.category, SUM(oi.quantity * oi.unit_price) AS category_revenue FROM products AS p JOIN order_items AS oi ON p.id = oi.product_id GROUP BY p.category LIMIT 1000"}
+{"question": "Number of orders per status", "sql": "SELECT status, COUNT(*) FROM orders GROUP BY status LIMIT 1000"}
+{"question": "Total payments by method", "sql": "SELECT method, SUM(amount) FROM payments GROUP BY method LIMIT 1000"}
